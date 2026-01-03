@@ -1,4 +1,3 @@
 int main(){
-    printf("hiii
-        ")
+    printf("hiii")
 }
