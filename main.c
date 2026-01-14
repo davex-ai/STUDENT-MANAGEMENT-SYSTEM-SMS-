@@ -1,20 +1,32 @@
 #include <stdio.h>
 
-int main() {
-    typedef char String[50];
+typedef char String[30];
+typedef int Num[20];
+typedef enum{ MALE, FEMALE, OTHER} Gender;
 
-    struct Student {
-        String name;
-        int gpa;
-    }Student;
-
+typedef struct {
+    Num id;
+    String name;
+    Num gpa;
+    Gender gender;
+    String class;
+    String cgpa;
     
-    printf("Hello, Code::Blocks!\n");
-    printf("Enter student name: ");
-    scanf(" %s", Student.name);
-    printf("Enter %s score ", Student.name);
-    scanf("%d", &Student.gpa);
-    printf("%s gpa score is %d", Student.name, Student.gpa);
+}Student;
+int main() {
+    printf("Hello, Welcome to the S.M.S!\n");
+    Num choice;
+    printf("Pick an option\n1. 1. Add Student\n2. View Students\n3. Search Student\n4. Update Student\n5. Delete Student\n6. Exit: ");
+    scanf("%d", choice);
+    switch (choice)
+    {
+    case 1:
+    
+        break;
+    
+    default:
+        break;
+    }
     return 0;
 }
  
