@@ -59,7 +59,11 @@ int main() {
 void saveToFile(Student *student){
     FILE *pFile = fopen("student.txt", "a");
     
-    fprintf(pFile, "%s", file );
+    fprintf(pFile, "%s %d %d %d %.2f\n", student->name,
+        student->id,
+        student->age,
+        student->gender,
+        student->cgpa );
     printf("New file created");
     fclose(pFile);
 }
