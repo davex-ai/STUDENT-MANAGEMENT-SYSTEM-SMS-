@@ -32,7 +32,12 @@ int main() {
         printf("Enter Valid Student cgpw: ");
         scanf("%d", &pupil.cgpa);
     } 
- 
+    printf("Enter Student Gender(MALE, FEMAILE, OTHER): ");
+    scanf(" %s", &pupil.gender);
+    printf("Enter Student age: ");
+   
+
+    break;
     
     default:
         break;
