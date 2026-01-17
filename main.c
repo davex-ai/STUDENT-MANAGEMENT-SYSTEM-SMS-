@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 typedef char String[30];
-typedef int Num[20];
+typedef int Num;
 typedef enum{ MALE, FEMALE, OTHER} Gender;
 
 typedef struct {
@@ -9,15 +9,15 @@ typedef struct {
     String name;
     Num age;
     Gender gender;
-    String class;
-    String cgpa;
+    String studentClass;
+    float cgpa;
     
 }Student;
 int main() {
     Student pupil;
     char students[][50] = {};
     printf("Hello, Welcome to the S.M.S!\n");
-    login();
+    login('dave', 'dev123');
     int choice;
     printf("Pick an option\n1. 1. Add Student\n2. View Students\n3. Search Student\n4. Update Student\n5. Delete Student\n6. Exit: ");
     scanf("%d", &choice);
@@ -27,13 +27,15 @@ int main() {
     printf("Note max no of student you can enter is 20\nEnter Student Name: ");
     scanf(" %s", &pupil.name);
     printf("Enter Student cgpa: ");
-    scanf("%d", &pupil.cgpa);
-     while (pupil.cgpa > 5) {
-        printf("Enter Valid Student cgpw: ");
-        scanf("%d", &pupil.cgpa);
+    scanf("%f", &pupil.cgpa);
+     while (pupil.cgpa > 5.0) {
+        printf("Enter Valid Student cgpa: ");
+        scanf("%f", &pupil.cgpa);
     } 
-    printf("Enter Student Gender(MALE, FEMAILE, OTHER): ");
-    scanf(" %s", &pupil.gender);
+    int g;
+    printf("Enter Student Gender(0=MALE, 1=FEMAILE, 2=OTHER): ");
+    scanf("%d", &g);
+    pupil.gender = g;
     printf("Enter Student age: ");
     scanf("%d", &pupil.age);
     while (pupil.age < 0) {
@@ -42,8 +44,8 @@ int main() {
     }  
     
     printf("Enter Student Class: ");
-    scanf(" %s", &pupil.class);
-    saveToFile(Student *pupil);
+    scanf(" %s", &pupil.studentClass);
+    saveToFile(&pupil);
     break;
     case 2:
 
@@ -55,9 +57,7 @@ int main() {
     return 0;
 }
 void saveToFile(Student *student){
-    FILE *pFile = fopen("files/student.bat", "w");
-
-    Student file[] = student;
+    FILE *pFile = fopen("student.txt", "a");
     
     fprintf(pFile, "%s", file );
     printf("New file created");
