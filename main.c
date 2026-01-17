@@ -27,7 +27,12 @@ int main() {
     printf("Note max no of student you can enter is 20\nEnter Student Name: ");
     scanf(" %s", &pupil.name);
     printf("Enter Student cgpa: ");
-     
+    scanf("%d", &pupil.cgpa);
+     while (pupil.cgpa > 5) {
+        printf("Enter Valid Student cgpw: ");
+        scanf("%d", &pupil.cgpa);
+    } 
+ 
     
     default:
         break;
