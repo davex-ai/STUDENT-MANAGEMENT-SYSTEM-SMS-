@@ -70,5 +70,22 @@ void login(char username[10], char password[10]){
         printf("Incorrect username and passsword");
     }   
 }
- 
+
+void filterName(char name[]){
+    if (!name) {
+        printf("invalid input");
+    } else{
+        for (int i = 0; i < len(pupils); i++)
+        {
+            if (name == pupil.name)
+            {
+                return name;
+            }
+        }
+        
+        
+    }
+    
+
+}
  
