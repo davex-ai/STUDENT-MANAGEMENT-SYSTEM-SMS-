@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 typedef char String[30];
 typedef int Num;
@@ -69,8 +70,7 @@ void saveToFile(Student *student){
 }
 
 void login(char username[10], char password[10]){
-    if (username != 'dave' && password != 'dev123')
-    {
+    if (strcmp(username, "dave") != 0 || strcmp(password, "dev123") != 0) {
         printf("Incorrect username and passsword");
     }   
 }
