@@ -35,7 +35,17 @@ int main() {
     printf("Enter Student Gender(MALE, FEMAILE, OTHER): ");
     scanf(" %s", &pupil.gender);
     printf("Enter Student age: ");
-   
+    scanf("%d", &pupil.age);
+    while (pupil.age < 0) {
+        printf("Enter Valid Student age: ");
+        scanf("%d", &pupil.age);
+    }  
+    
+    printf("Enter Student Class: ");
+    scanf(" %s", &pupil.class);
+    saveToFile(Student *pupil);
+    break;
+    case 2:
 
     break;
     
