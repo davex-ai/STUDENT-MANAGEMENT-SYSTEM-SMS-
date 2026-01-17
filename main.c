@@ -7,26 +7,30 @@ typedef enum{ MALE, FEMALE, OTHER} Gender;
 typedef struct {
     Num id;
     String name;
-    Num gpa;
+    Num age;
     Gender gender;
     String class;
     String cgpa;
     
 }Student;
 int main() {
+    Student pupil;
+    char students[][50] = {};
     printf("Hello, Welcome to the S.M.S!\n");
-    Num choice;
+    login();
+    int choice;
     printf("Pick an option\n1. 1. Add Student\n2. View Students\n3. Search Student\n4. Update Student\n5. Delete Student\n6. Exit: ");
-    scanf("%d", choice);
+    scanf("%d", &choice);
     switch (choice)
     {
     case 1:
-    
-        break;
+    printf("Note max no of student you can enter is 20\nEnter Student Name: ");
+    scanf(" %s", &pupil.name);
+    printf("Enter Student cgpa: ");
+     
     
     default:
         break;
     }
     return 0;
-}
- 
+} 
