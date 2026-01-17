@@ -53,4 +53,22 @@ int main() {
         break;
     }
     return 0;
-} 
+}
+void saveToFile(Student *student){
+    FILE *pFile = fopen("files/student.bat", "w");
+
+    Student file[] = student;
+    
+    fprintf(pFile, "%s", file );
+    printf("New file created");
+    fclose(pFile);
+}
+
+void login(char username[10], char password[10]){
+    if (username != 'dave' && password != 'dev123')
+    {
+        printf("Incorrect username and passsword");
+    }   
+}
+ 
+ 
