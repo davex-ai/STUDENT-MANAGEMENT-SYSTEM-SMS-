@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-typedef char String[30];
+typedef char String;
 typedef int Num;
 typedef enum{ MALE, FEMALE, OTHER} Gender;
 
@@ -18,9 +18,8 @@ int main() {
     Student pupil;
     char students[][50] = {};
     printf("Hello, Welcome to the S.M.S!\n");
-    login('dave', 'dev123');
     int choice;
-    printf("Pick an option\n1. 1. Add Student\n2. View Students\n3. Search Student\n4. Update Student\n5. Delete Student\n6. Exit: ");
+    printf("Pick an option\n1. 1. Add Student\n2. View Students\n3. Search Student\n4. Update Student\n5. Delete Student\n6. Log In as Admin\n7. Exit: ");
     scanf("%d", &choice);
     switch (choice)
     {
@@ -46,10 +45,33 @@ int main() {
     
     printf("Enter Student Class: ");
     scanf(" %s", &pupil.studentClass);
-    saveToFile(&pupil);
+    FILE *pFile = fopen("student.txt", "a");
+    
+    fprintf(pFile, "%s %d %d %d %.2f\n", pupil.name,
+        pupil.id,
+        pupil.age,
+        pupil.gender,
+        pupil.cgpa );
+    printf("New file created");
+    fclose(pFile);
     break;
     case 2:
+        // for (int i = 0; i < pupil; i++)
+        // {
+        //     /* code */
+        // }
+        
+    break;
 
+    case 6:
+    char username[10]; char password[10];
+    printf("Enter your username");
+    scanf("%s", &username);
+    printf("Enter your password");
+    scanf("%s", &password);
+     if (strcmp(username, "admin") != 0 || strcmp(password, "admin123") != 0) {
+        printf("Incorrect username and passsword");
+    }   
     break;
     
     default:
@@ -57,39 +79,3 @@ int main() {
     }
     return 0;
 }
-void saveToFile(Student *student){
-    FILE *pFile = fopen("student.txt", "a");
-    
-    fprintf(pFile, "%s %d %d %d %.2f\n", student->name,
-        student->id,
-        student->age,
-        student->gender,
-        student->cgpa );
-    printf("New file created");
-    fclose(pFile);
-}
-
-void login(char username[10], char password[10]){
-    if (strcmp(username, "dave") != 0 || strcmp(password, "dev123") != 0) {
-        printf("Incorrect username and passsword");
-    }   
-}
-
-void filterName(char name[]){
-    if (!name) {
-        printf("invalid input");
-    } else{
-        for (int i = 0; i < len(pupils); i++)
-        {
-            if (name == pupil.name)
-            {
-                return name;
-            }
-        }
-        
-        
-    }
-    
-
-}
- 
