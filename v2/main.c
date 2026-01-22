@@ -188,3 +188,25 @@ void updateStudent() {
     saveAllToFile();
     printf("Student updated\n");
 }
+
+void deleteStudent() {
+    int id;
+    printf("Enter ID to delete: ");
+    scanf("%d", &id);
+
+    int index = searchStudentById(id);
+    if (index == -1) {
+        printf("Student not found\n");
+        return;
+    }
+
+    for (int i = index; i < studentCount - 1; i++) {
+        students[i] = students[i + 1];
+    }
+
+    studentCount--;
+    saveAllToFile();
+
+    printf("Student deleted\n");
+}
+
