@@ -50,33 +50,42 @@ int main() {
     return 0;
 }
 void addStudent() {
-    Student s;
-
-    printf("Enter ID: ");
-    scanf("%d", &s.id);
-
-    printf("Enter Name: ");
-    scanf("%s", s.name);
-
-    printf("Enter Age: ");
-    scanf("%d", &s.age);
-
-    printf("Enter Gender (0=MALE,1=FEMALE,2=OTHER): ");
-    scanf("%d", (int*)&s.gender);
-
-    printf("Enter Class: ");
-    scanf("%s", s.studentClass);
-
-    printf("Enter CGPA: ");
-    scanf("%f", &s.cgpa);
-
-    while (s.cgpa > 5.0 || s.cgpa < 0) {
-        printf("Enter valid CGPA: ");
-        scanf("%f", &s.cgpa);
+    if (studentCount >= MAX_STUDENTS) {
+        printf("Student limit reached\n");
+        return;
     }
 
-    saveStudentToFile(s);
+    Student s;
+
+    printf("ID: ");
+    scanf("%d", &s.id);
+
+    if (searchStudentById(s.id) != -1) {
+        printf("ID already exists\n");
+        return;
+    }
+
+    printf("Name: ");
+    scanf("%s", s.name);
+
+    printf("Age: ");
+    scanf("%d", &s.age);
+
+    printf("Gender (0=MALE,1=FEMALE,2=OTHER): ");
+    scanf("%d", (int*)&s.gender);
+
+    printf("Class: ");
+    scanf("%s", s.studentClass);
+
+    printf("CGPA: ");
+    scanf("%f", &s.cgpa);
+
+    students[studentCount++] = s;
+    saveAllToFile();
+
+    printf("Student added successfully\n");
 }
+
 void saveStudentToFile(Student s) {
     FILE *file = fopen("students.txt", "a");
     if (file == NULL) {
