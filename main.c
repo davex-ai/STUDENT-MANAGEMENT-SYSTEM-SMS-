@@ -65,13 +65,14 @@ int main() {
 
     case 6:
     char username[10]; char password[10];
-    printf("Enter your username");
+    printf("Enter your username: ");
     scanf("%s", &username);
-    printf("Enter your password");
+    printf("Enter your password: ");
     scanf("%s", &password);
      if (strcmp(username, "admin") != 0 || strcmp(password, "admin123") != 0) {
         printf("Incorrect username and passsword");
     }   
+    printf("Logged In as Admin");    
     break;
     
     default:
