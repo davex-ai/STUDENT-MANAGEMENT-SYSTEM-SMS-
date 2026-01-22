@@ -164,3 +164,27 @@ int searchStudentById(int id) {
     }
     return -1;
 }
+
+void updateStudent() {
+    int id;
+    printf("Enter ID to update: ");
+    scanf("%d", &id);
+
+    int index = searchStudentById(id);
+    if (index == -1) {
+        printf("Student not found\n");
+        return;
+    }
+
+    printf("New Name: ");
+    scanf("%s", students[index].name);
+
+    printf("New Age: ");
+    scanf("%d", &students[index].age);
+
+    printf("New CGPA: ");
+    scanf("%f", &students[index].cgpa);
+
+    saveAllToFile();
+    printf("Student updated\n");
+}
