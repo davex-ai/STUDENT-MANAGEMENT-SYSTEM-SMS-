@@ -74,4 +74,16 @@ void addStudent() {
     }
 
     saveStudentToFile(s);
-} 
+}
+void saveStudentToFile(Student s) {
+    FILE *file = fopen("students.txt", "a");
+    if (file == NULL) {
+        printf("Error opening file!\n");
+        return;
+    }
+    fprintf(file, "%d,%s,%d,%d,%s,%.2f\n", s.id, s.name, s.age, s.gender, s.studentClass, s.cgpa);
+    fclose(file);   
+        printf("Student saved successfully\n");
+            
+}
+ 
