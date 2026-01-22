@@ -12,6 +12,11 @@ typedef struct {
     float cgpa;
 } Student;
 
+void showMenu();
+void addStudent();
+void saveStudentToFile(Student s);
+void adminLogin();
+
 int main() {
     Student pupil;
     char students[][50] = {};
