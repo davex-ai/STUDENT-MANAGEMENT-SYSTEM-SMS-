@@ -105,3 +105,20 @@ void adminLogin() {
         printf("Invalid credentials\n");
     }
 }
+
+void loadFromFile() {
+    FILE *fp = fopen("student.txt", "r");
+    if (fp == NULL) return;
+
+    while (fscanf(fp, "%d %s %d %d %s %f",
+           &students[studentCount].id,
+           students[studentCount].name,
+           &students[studentCount].age,
+           &students[studentCount].gender,
+           students[studentCount].studentClass,
+           &students[studentCount].cgpa) != EOF) {
+        studentCount++;
+    }
+
+    fclose(fp);
+}
