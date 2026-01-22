@@ -86,4 +86,20 @@ void saveStudentToFile(Student s) {
         printf("Student saved successfully\n");
             
 }
- 
+
+void adminLogin() {
+    char username[20], password[20];
+
+    printf("Username: ");
+    scanf("%s", username);
+
+    printf("Password: ");
+    scanf("%s", password);
+
+    if (strcmp(username, "admin") == 0 &&
+        strcmp(password, "admin123") == 0) {
+        printf("Logged in as Admin\n");
+    } else {
+        printf("Invalid credentials\n");
+    }
+}
