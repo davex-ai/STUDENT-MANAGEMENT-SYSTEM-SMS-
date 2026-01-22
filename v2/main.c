@@ -49,7 +49,17 @@ int main() {
 
     return 0;
 }
- 
+void showMenu() {
+    printf("\nMenu:\n");
+    printf("1. Add Student\n");
+    printf("2. View Students\n");
+    printf("3. Update Student\n");
+    printf("4. Delete Student\n");
+    printf("5. Search Student\n");
+    printf("6. Log In as Admin\n");
+    printf("7. Exit\n");
+    printf("Choose an option: ");
+}
 void addStudent() {
     if (studentCount >= MAX_STUDENTS) {
         printf("Student limit reached\n");
