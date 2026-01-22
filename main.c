@@ -1,8 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 
-typedef char String;
-typedef int Num;
 typedef enum{ MALE, FEMALE, OTHER} Gender;
 
 typedef struct {
