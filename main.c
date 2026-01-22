@@ -4,14 +4,14 @@
 typedef enum{ MALE, FEMALE, OTHER} Gender;
 
 typedef struct {
-    Num id;
-    String name;
-    Num age;
+    int id;
+    char name[30];
+    int age;
     Gender gender;
-    String studentClass;
+    char studentClass[20];
     float cgpa;
-    
-}Student;
+} Student;
+
 int main() {
     Student pupil;
     char students[][50] = {};
