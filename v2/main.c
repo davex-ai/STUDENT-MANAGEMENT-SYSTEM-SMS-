@@ -33,26 +33,23 @@ int main() {
       int choice;
 
     do {
-        showMenu();
-        scanf("%d", &choice);
+    showMenu();
+    scanf("%d", &choice);
 
-        switch (choice) {
-            case 1:
-                addStudent();
-                break;
-            case 6:
-                adminLogin();
-                break;
-            case 7:
-                printf("Goodbye!\n");
-                break;
-            default:
-                printf("Invalid option\n");
-        } 
-    } while (choice != 7);
+    switch (choice) {
+        case 1: addStudent(); break;
+        case 2: viewStudents(); break;
+        case 3: updateStudent(); break;
+        case 4: deleteStudent(); break;
+        case 5: /* search display */ break;
+        case 7: printf("Exit\n"); break;
+    }
+} while (choice != 7);
+
 
     return 0;
 }
+ 
 void addStudent() {
     if (studentCount >= MAX_STUDENTS) {
         printf("Student limit reached\n");
