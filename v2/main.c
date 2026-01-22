@@ -155,3 +155,12 @@ void viewStudents() {
             students[i].cgpa);
     }
 }
+
+int searchStudentById(int id) {
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].id == id) {
+            return i;
+        }
+    }
+    return -1;
+}
