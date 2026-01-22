@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#define MAX_STUDENTS 100
+
 typedef enum{ MALE, FEMALE, OTHER} Gender;
 
 typedef struct {
@@ -22,9 +24,11 @@ void updateStudent();
 void deleteStudent();
 
 
+Student students[MAX_STUDENTS];
+int studentCount = 0;
+
 int main() {
-    Student pupil;
-    char students[][50] = {};
+
     printf("Hello, Welcome to the S.M.S!\n");
       int choice;
 
@@ -130,4 +134,24 @@ void loadFromFile() {
     }
 
     fclose(fp);
+}
+
+void viewStudents() {
+    if (studentCount == 0) {
+        printf("No students available\n");
+        return;
+    }
+
+    printf("\nID  Name  Age  Gender  Class  CGPA\n");
+    printf("----------------------------------\n");
+
+    for (int i = 0; i < studentCount; i++) {
+        printf("%d  %s  %d  %d  %s  %.2f\n",
+            students[i].id,
+            students[i].name,
+            students[i].age,
+            students[i].gender,
+            students[i].studentClass,
+            students[i].cgpa);
+    }
 }
