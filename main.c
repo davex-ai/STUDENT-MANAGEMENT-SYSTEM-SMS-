@@ -21,9 +21,6 @@ int main() {
     Student pupil;
     char students[][50] = {};
     printf("Hello, Welcome to the S.M.S!\n");
-    int choice;
-    printf("Pick an option\n1. 1. Add Student\n2. View Students\n3. Search Student\n4. Update Student\n5. Delete Student\n6. Log In as Admin\n7. Exit: ");
-    scanf("%d", &choice);
       int choice;
 
     do {
@@ -46,6 +43,14 @@ int main() {
     } while (choice != 7);
 
     return 0;
+}
+
+void showMenu() {
+    printf("\nMenu:\n");
+    printf("1. Add Student\n");
+    printf("6. Log In as Admin\n");
+    printf("7. Exit\n");
+    printf("Choose an option: ");
 }
 void addStudent() {
     Student s;
